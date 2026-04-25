@@ -97,8 +97,8 @@
             </select>
         </div>
         <div class="actions">
-            <button @click="downWell">下井打卡</button>
-            <button class="secondary" @click="upWell">出井打卡</button>
+            <button @click="downWell">上班打卡</button>
+            <button class="secondary" @click="upWell">下班打卡</button>
             <button class="ghost" @click="loadRecords">刷新记录</button>
         </div>
         <div v-if="message" class="msg" :class="messageType">{{ message }}</div>
@@ -178,7 +178,7 @@
                         method: "POST",
                         body: JSON.stringify(this.form)
                     });
-                    this.message = "下井打卡成功。";
+                    this.message = "上班打卡成功。";
                     this.messageType = "success";
                     await this.loadRecords();
                 } catch (e) {
@@ -194,7 +194,7 @@
                 }
                 try {
                     await this.request(`/api/checkin/up/${this.form.workerNo}`, { method: "POST" });
-                    this.message = "出井打卡成功。";
+                    this.message = "下班打卡成功。";
                     this.messageType = "success";
                     await this.loadRecords();
                 } catch (e) {

@@ -1,0 +1,5 @@
+com\coalmine\checkin\CoalMineCheckinApplication.class
+com\coalmine\checkin\dto\CheckInRequest.class
+com\coalmine\checkin\model\CheckInRecord.class
+com\coalmine\checkin\service\CheckInService.class
+com\coalmine\checkin\controller\CheckInController.class

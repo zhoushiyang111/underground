@@ -1,5 +1,6 @@
 package com.coalmine.checkin.model;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class CheckInRecord {
@@ -7,8 +8,11 @@ public class CheckInRecord {
     private String workerName;
     private String workerNo;
     private String team;
+    private String jobType;
     private LocalDateTime downWellTime;
     private LocalDateTime upWellTime;
+    private BigDecimal workHours;
+    private BigDecimal salary;
     private String status;
 
     public Long getId() {
@@ -41,6 +45,30 @@ public class CheckInRecord {
 
     public void setTeam(String team) {
         this.team = team;
+    }
+
+    public String getJobType() {
+        return jobType;
+    }
+
+    public void setJobType(String jobType) {
+        this.jobType = jobType;
+    }
+
+    public BigDecimal getWorkHours() {
+        return workHours;
+    }
+
+    public void setWorkHours(BigDecimal workHours) {
+        this.workHours = workHours;
+    }
+
+    public BigDecimal getSalary() {
+        return salary;
+    }
+
+    public void setSalary(BigDecimal salary) {
+        this.salary = salary;
     }
 
     public LocalDateTime getDownWellTime() {

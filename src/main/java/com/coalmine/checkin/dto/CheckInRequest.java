@@ -4,6 +4,7 @@ public class CheckInRequest {
     private String workerName;
     private String workerNo;
     private String team;
+    private String jobType;
 
     public String getWorkerName() {
         return workerName;
@@ -27,5 +28,13 @@ public class CheckInRequest {
 
     public void setTeam(String team) {
         this.team = team;
+    }
+
+    public String getJobType() {
+        return jobType;
+    }
+
+    public void setJobType(String jobType) {
+        this.jobType = jobType;
     }
 }

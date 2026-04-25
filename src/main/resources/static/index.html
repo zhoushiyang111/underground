@@ -28,8 +28,16 @@
         h1 { margin: 0 0 16px; font-size: 24px; }
         .grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(120px, 1fr));
+            grid-template-columns: repeat(4, minmax(120px, 1fr));
             gap: 12px;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            outline: none;
+            background: #fff;
         }
         input {
             width: 100%;
@@ -83,6 +91,10 @@
             <input v-model.trim="form.workerName" placeholder="姓名">
             <input v-model.trim="form.workerNo" placeholder="工号">
             <input v-model.trim="form.team" placeholder="班组">
+            <select v-model="form.jobType">
+                <option value="井上">井上</option>
+                <option value="井下">井下</option>
+            </select>
         </div>
         <div class="actions">
             <button @click="downWell">下井打卡</button>
@@ -100,8 +112,11 @@
                 <th>姓名</th>
                 <th>工号</th>
                 <th>班组</th>
-                <th>下井时间</th>
-                <th>出井时间</th>
+                <th>工种</th>
+                <th>上班时间</th>
+                <th>下班时间</th>
+                <th>工时(小时)</th>
+                <th>工资(元)</th>
                 <th>状态</th>
             </tr>
             </thead>
@@ -110,12 +125,15 @@
                 <td>{{ item.workerName }}</td>
                 <td>{{ item.workerNo }}</td>
                 <td>{{ item.team }}</td>
+                <td>{{ item.jobType || '-' }}</td>
                 <td>{{ formatTime(item.downWellTime) }}</td>
                 <td>{{ formatTime(item.upWellTime) }}</td>
+                <td>{{ item.workHours || '-' }}</td>
+                <td>{{ item.salary || '-' }}</td>
                 <td>{{ item.status }}</td>
             </tr>
             <tr v-if="records.length === 0">
-                <td colspan="6" style="text-align:center;color:#6b7280;">暂无打卡记录</td>
+                <td colspan="9" style="text-align:center;color:#6b7280;">暂无打卡记录</td>
             </tr>
             </tbody>
         </table>
@@ -131,7 +149,8 @@
                 form: {
                     workerName: "",
                     workerNo: "",
-                    team: ""
+                    team: "",
+                    jobType: "井上"
                 },
                 records: [],
                 message: "",
